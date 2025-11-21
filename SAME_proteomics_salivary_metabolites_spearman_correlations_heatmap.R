@@ -4,12 +4,10 @@ library(dplyr)
 library(openxlsx)
 
 # --------------  SETTINGS -----------------------
-
-# Set path to project folder
-project_path <- "F:/R scripts/"
+path <- file.path(".", "data")
 
 # Loading the functions required
-source("F:/R scripts/functions.R")
+source("functions.R")
 
 # Set name of the correlation file and the sheet names (or numbers)
 correlation_file <- "Corr_SAME_saliva_proteins_030322.xlsx"

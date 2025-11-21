@@ -6,10 +6,10 @@ library(openxlsx)
 # --------------  SETTINGS -----------------------
 
 # Set path to project folder
-project_path <- "F:/R scripts/"
+project_path <- file.path(".", "data")
 
 # Loading the functions required
-source(paste0(project_path, "functions.R"))
+source("functions.R")
 
 # Set name of the correlation file and the sheet names (or numbers)
 correlation_file <- "SAME_food_Spearman_correlations_v1.xlsx"
@@ -38,10 +38,10 @@ dist_method <- "euclidean" # this should be OK
 plot_title <- "Heatmap"
 
 # Set colors for the heatmap
-low <- "#0096C8" #sky-blue "#0096C8"
+low <- "#0096C8" # sky-blue #0096C8
 mid <- "white"
-high <- "#FF6400" #orange "#FF6400"
-na_color <- "grey90" #color for missing values
+high <- "#FF6400" # orange # FF6400
+na_color <- "grey90" # color for missing values
 
 # Color of the grid between heatmap tiles. Set to NA to omit the grid
 grid_color = "grey95"
@@ -74,7 +74,6 @@ ls.str(spss_list)
 # IMPORTANT: Choose the correct data frames to use in the analysis
 # This should be a list of dataframes, not a nested list
 spss_list_choice <- spss_list
-
 
 # Run the transformation and clustering
 correlations <- transform_correlations(
@@ -138,4 +137,3 @@ if (!is.null(output_file)) {
   print(p)
   dev.off()
 }
-

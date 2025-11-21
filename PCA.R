@@ -1,6 +1,15 @@
 # PCA
 # SAME
 
+library(ggbiplot)
+library(stats)
+library(ggplot2)
+library(dplyr)
+library(babynames)
+library(ggrepel)
+library(tidyr)
+library(microViz)
+
 # values <- exprs(ms_comb) # metaboset!
 values <- data$exprs
 values <- t(values)
@@ -8,11 +17,9 @@ values <- t(values)
 values <- values[, which(apply(values, 2, var) != 0)]
 
 dim(values)
-library(stats)
 PCA1 <- prcomp(values, center = T, scale. = T)
 
 summary(PCA1)
-library(ggbiplot)
 plot <- ggbiplot(
   PCA1,
   var.axes = F,
@@ -340,12 +347,6 @@ interaction(df$Groupe, df$grp)
 #########################################################
 #########################################################
 
-library(ggplot2)
-library(dplyr)
-library(babynames)
-library(ggrepel)
-library(tidyr)
-
 # data
 data_baby <- babynames %>%
   filter(name %in% c("Ashley", "Amanda")) %>%
@@ -365,13 +366,13 @@ data_baby %>%
 
 c(tail(data_baby$Amanda, n = -1), NA)
 
-if (!requireNamespace("BiocManager", quietly = TRUE)) {
-  install.packages("BiocManager")
-}
-BiocManager::install(
-  c("phyloseq", "microbiome", "ComplexHeatmap"),
-  update = FALSE
-)
+# if (!requireNamespace("BiocManager", quietly = TRUE)) {
+#   install.packages("BiocManager")
+# }
+# BiocManager::install(
+#   c("phyloseq", "microbiome", "ComplexHeatmap"),
+#   update = FALSE
+# )
 
 install.packages(
   "microViz",
@@ -380,5 +381,4 @@ install.packages(
     getOption("repos")
   )
 )
-library(microViz)
 add_paths()

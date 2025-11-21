@@ -6,10 +6,10 @@ library(openxlsx)
 # --------------  SETTINGS -----------------------
 
 # Set path to project folder
-project_path <- "F:/R scripts/"
+project_path <- file.path(".", "data")
 
 # Loading the functions required
-source(paste0(project_path, "functions.R"))
+source("functions.R")
 
 # Set name of the correlation file and the sheet names (or numbers)
 correlation_file <- "heatmap_SAME_saliva_vs_plasma_clinical_markers.xlsx"
@@ -138,4 +138,3 @@ if (!is.null(output_file)) {
   print(p)
   dev.off()
 }
-

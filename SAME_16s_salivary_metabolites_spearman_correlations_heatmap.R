@@ -6,10 +6,10 @@ library(openxlsx)
 # --------------  SETTINGS -----------------------
 
 # Set path to project folder
-project_path <- "F:/Post doc/2020 SAME/Spearman_correlations_saliva_bacteria/"
+path <- file.path(".", "data")
 
 # Loading the functions required
-source("F:/R scripts/functions.R")
+source("functions.R")
 
 # Set name of the correlation file and the sheet names (or numbers)
 correlation_file <- "spearman_16s_saliva_heatmap.xlsx"
@@ -138,4 +138,3 @@ if (!is.null(output_file)) {
   print(p)
   dev.off()
 }
-

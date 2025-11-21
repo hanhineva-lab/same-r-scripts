@@ -1,23 +1,20 @@
 # Install and load ggpubr package
-
-install.packages("ggpubr")
 library(ggpubr)
 library(openxlsx)
 library(notame)
 
 # Set working folder where data is located
+path <- file.path(".", "data")
 
-path <- "F:/Post doc/2020 SAME/"
-
+# Load the data
 data <- read.xlsx(paste0(path, "All_identified_for_16S.xlsx"), sheet = 4)
 
-#data$Time[data$Time == "1"] <- "Baseline"
-#data$Time[data$Time == "3"] <- "Intervention 1"
-#data$Time[data$Time == "5"] <- "Intervention 2"
-#data$Time <- factor(data$Time, levels = c("Baseline", "Intervention 1", "Intervention 2"))
+# data$Time[data$Time == "1"] <- "Baseline"
+# data$Time[data$Time == "3"] <- "Intervention 1"
+# data$Time[data$Time == "5"] <- "Intervention 2"
+# data$Time <- factor(data$Time, levels = c("Baseline", "Intervention 1", "Intervention 2"))
 
 # Scatterplot for correlation
-
 ggscatter(
   df,
   x = "Piperine",
@@ -29,7 +26,6 @@ ggscatter(
 #       stat_cor(method = "pearson", label.x = 3, label.y = 30)  # Add correlation coefficient
 
 # Line plot with error bars
-
 p <- ggline(
   data,
   x = "month",
@@ -78,7 +74,6 @@ p <- ggline(
 )
 
 # Line plot with error bars and y-axis starting from 0
-
 p <- ggline(
   data,
   x = "Time",
@@ -93,7 +88,6 @@ p <- ggline(
 )
 
 # Line plot with error bars and dots for individual values
-
 p <- ggline(
   data,
   x = "Time",
@@ -108,7 +102,6 @@ p <- ggline(
 )
 
 # Line plot with error bars and dots for individual values
-
 p <- ggline(
   data,
   x = "Time",
@@ -122,7 +115,6 @@ p <- ggline(
 )
 
 # Line plot with error bars and violins
-
 p <- ggline(
   data,
   x = "month",
@@ -146,7 +138,6 @@ p <- ggline(
 )
 
 # Line plot with error bars and violins; y-axis limits to cut off outliers
-
 p <- ggline(
   data,
   x = "Time",
@@ -161,7 +152,6 @@ p <- ggline(
 )
 
 # Save plot
-
 save_plot(
   p,
   file = paste0(path, "line_plot_error_bars_caffeine.pdf"),

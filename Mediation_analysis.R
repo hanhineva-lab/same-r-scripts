@@ -2,9 +2,14 @@
 # 20221114
 # Mediation with same data
 
+library(notame)
+library(mediation)
+library(ggplot2)
+library(ggalluvial)
+library(gridExtra)
 # example of mediation code
 
-#vsv
+# vsv
 # result = asso_vsv
 # for (i in 1:nrow(result)) {
 #   cor = cor.test(
@@ -17,7 +22,7 @@
 # }
 # result$Qval_diet_sv = p.adjust(result$Pval_diet_sv, method = "BH")
 # result = result[which(result$Qval_diet_sv < 0.05), ]
-# result = result[which(result$Pval_delta_vsv < 0.05), ] #87
+# result = result[which(result$Pval_delta_vsv < 0.05), ] # 87
 # for (i in 1:nrow(result)) {
 #   data = data.frame(cbind(
 #     diet[, as.character(result$diet[i])],
@@ -25,7 +30,7 @@
 #     vsv[, as.character(result$vSVs[i])]
 #   ))
 #   data = na.omit(data)
-#   #diet influence meta through microbiome
+#   # diet influence meta through microbiome
 #   colnames(data) = c("X", "Y", "M")
 #   model.m = lm(M ~ X, data)
 #   model.y = lm(Y ~ X + M, data)
@@ -39,7 +44,7 @@
 #   ))
 #   result$Pval_mediate[i] = summary$d.avg.p
 #   result$Pval_direct[i] = summary$z.avg.p
-#   #inverse mediate
+#   # inverse mediate
 #   colnames(data) = c("X", "M", "Y")
 #   model.m = lm(M ~ X, data)
 #   model.y = lm(Y ~ X + M, data)
@@ -80,20 +85,17 @@
 ##############################################################################################################################
 # first inport the files
 # browseVignettes("notame")
-library(notame)
 
-# path <- "F:/Post doc/2020 SAME/Food_data/"
-# path <- "SAME_project/"
-path <- "./data/"
+path <- file.path(".", "data")
 
-#Read data (note: assumption is that the data contains signals from more than one mode)
+# Read data (note: assumption is that the data contains signals from more than one mode)
 data <- read_from_excel(
   file = paste0(path, "All_identified_saliva_for_proteomics.xlsx"),
   sheet = 1,
   split_by = c("Ion_mode")
 )
 
-#Construct metabosets
+# Construct metabosets
 modes <- construct_metabosets(
   exprs = data$exprs,
   pheno_data = data$pheno_data,
@@ -306,13 +308,10 @@ result <- readRDS(file = "SAME_project/Data/correlation_for_mediation.rds")
 result2 <- result[which(result$Qval_bacu_diet < 0.05), ]
 result2 <- result2[which(result2$Qval_bacu_metab < 0.05), ]
 
-install.packages("mediation")
-library(mediation)
-
 temp2 <- data.frame(NA)
 i <- 2
 for (i in 1:nrow(result2)) {
-  #diet influence meta through microbiome
+  # diet influence meta through microbiome
   data <- data.frame(cbind(
     diet[, as.character(result2$Diet[i])], # diet data
     metab[, as.character(result2$Metab[i])], # metabolite data
@@ -332,7 +331,7 @@ for (i in 1:nrow(result2)) {
   ))
   result2$Pval_mediate[i] = summary$d.avg.p
   result2$Pval_direct[i] = summary$z.avg.p
-  #inverse mediate
+  # inverse mediate
   colnames(data) = c("X", "M", "Y")
   model.m = lm(M ~ X, data)
   model.y = lm(Y ~ X + M, data)
@@ -364,11 +363,7 @@ result3 <- result2[
 saveRDS(result3, file = "SAME_project/Data/Results_mediation.rds")
 
 # trying to illustrate the results
-library(ggplot2)
-# install.packages("ggalluvial")
-library(ggalluvial)
-library(gridExtra)
-#diet-microbe-meta
+# diet-microbe-meta
 net <- result3[
   which(result3$Qval_mediate < 0.05 & result3$Pval_mediate_inverse > 0.05),
 ]
@@ -394,7 +389,7 @@ p
 # grid.arrange(p,ncol=2,nrow = 11)
 # dev.off()
 
-#diet-meta-microbe
+# diet-meta-microbe
 net = result3[
   which(result3$Qval_mediate > 0.05 & result3$Qval_mediate_inverse < 0.05),
 ]
