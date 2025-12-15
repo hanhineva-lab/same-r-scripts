@@ -20,7 +20,7 @@ library(dplyr)
 library(openxlsx)
 
 path <- file.path(".", "data")
-init_log(log_file = paste0(path, "log.txt"))
+init_log(log_file = file.path(path, "log.txt"))
 #> Logging started: ~/test_project/log.txt.
 # Check logging state
 log_state()
@@ -29,18 +29,13 @@ log_state()
 # 3. Read data (note: assumption is that the data contains signals from two or
 # more modes)
 data <- read_from_excel(
-  file = paste0(
+  file = file.path(
     path,
     "RP_manually_integrated_saliva_for_drift_correction_v2.xlsx"
   ),
   sheet = 1,
   split_by = c("Ion_mode")
 )
-
-# Check how it looks
-names(data)
-sapply(data, class)
-sapply(data, dim)
 
 # 4a. Construct MetaboSet objects (note: assumption is that the dataset
 # already contains group information)
@@ -57,10 +52,6 @@ modes <- construct_metabosets(
   pheno_data = data$pheno_data,
   feature_data = data$feature_data
 )
-
-# Check how it looks
-names(modes)
-sapply(modes, class)
 
 # 5. Replace spaces with underscores if necessary
 rownames(data$exprs) <- gsub(" ", "_", rownames(data$exprs))
@@ -112,7 +103,6 @@ batch_corrected_B <- normalize_batches(
 
 # Check how it looks: calculate Bhattacharyya distances and save batch
 # correction plots
-
 pca_bhattacharyya_dist(
   batch_corrected,
   "Batch",
@@ -125,7 +115,7 @@ pca_bhattacharyya_dist(
 save_batch_plots(
   orig = merged,
   corrected = batch_corrected,
-  file = "Batch_correction_plots.pdf",
+  file = file.path(path, "Batch_correction_plots.pdf"),
   width = 14,
   height = 10,
   batch = "Batch_ID",
@@ -148,19 +138,20 @@ merged_no_qc <- drop_qcs(merged)
 set.seed(38)
 imputed <- impute_rf(merged_no_qc)
 imputed <- impute_rf(imputed, all_features = TRUE)
+
 # Save the merged and processed data
-# save(imputed, file = paste0(path, "full_data.RData"))
+# save(imputed, file = file.path(path, "full_data.RData"))
 
 # 11. Write to Excel (note: update the object and file name according to project)
 
 write_to_excel(
   merged_no_qc,
-  file = paste0(path, "RP_manually_integrated_saliva_corrected.xlsx")
+  file = file.path(path, "RP_manually_integrated_saliva_corrected.xlsx")
 )
 
 # 11 b. Save data in RData format
 
-save(merged, file = paste0(path, "RyeWeight_merged.RData"))
+save(merged, file = file.path(path, "RyeWeight_merged.RData"))
 
 # 12 Extra
 
@@ -197,10 +188,9 @@ p <- plot_pca_arrows(
 ) +
   facet_wrap(~Group)
 
-save_plot(p, file = "pca_facets.pdf", width = 12, height = 6)
+save_plot(p, file = file.path(path, "pca_facets.pdf"), width = 12, height = 6)
 
 # Regular t-SNE
-
 plot_tsne(
   merged_no_qc,
   all_features = FALSE,
@@ -213,7 +203,6 @@ plot_tsne(
   label = NULL,
   density = FALSE,
   title = "t-SNE",
-  # subtitle = paste("Perplexity:", perplexity),
   color_scale = NA,
   shape_scale = getOption("notame.shape_scale"),
   fill_scale = getOption("notame.fill_scale_dis")
@@ -238,7 +227,6 @@ plot_tsne_arrows(
     type = "closed"
   ),
   title = "t-SNE",
-  # subtitle = paste("Perplexity:", perplexity),
   color_scale = getOption("notame.color_scale_dis")
 )
 
@@ -246,7 +234,6 @@ plot_tsne_arrows(
 
 # How to add more variables to the data from an additional file for statistics, make sure the additional file has some
 # redundant identifiers to link it
-
 extra_data <- openxlsx::read.xlsx("file path/file.xlsx")
 colnames(extra_data)
 extra_data <- extra_data[, c(
@@ -255,6 +242,7 @@ extra_data <- extra_data[, c(
   "additional_column1",
   "additional_column2"
 )]
+
 # This command looks for identical columns and uses them to combine the data
 data_added <- join_pData(merged_no_qc, extra_data)
 

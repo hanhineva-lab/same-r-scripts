@@ -9,11 +9,6 @@ path <- file.path(".", "data")
 # Load the data
 data <- read.xlsx(paste0(path, "All_identified_for_16S.xlsx"), sheet = 4)
 
-# data$Time[data$Time == "1"] <- "Baseline"
-# data$Time[data$Time == "3"] <- "Intervention 1"
-# data$Time[data$Time == "5"] <- "Intervention 2"
-# data$Time <- factor(data$Time, levels = c("Baseline", "Intervention 1", "Intervention 2"))
-
 # Scatterplot for correlation
 ggscatter(
   df,
@@ -22,8 +17,7 @@ ggscatter(
   add = "reg.line", # Add regression line
   conf.int = TRUE, # Add confidence interval
   add.params = list(color = "blue", fill = "lightgray")
-) #+
-#       stat_cor(method = "pearson", label.x = 3, label.y = 30)  # Add correlation coefficient
+)
 
 # Line plot with error bars
 p <- ggline(

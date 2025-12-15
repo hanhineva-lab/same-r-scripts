@@ -7,8 +7,8 @@ library(mediation)
 library(ggplot2)
 library(ggalluvial)
 library(gridExtra)
-# example of mediation code
 
+### Example of mediation code ###
 # vsv
 # result = asso_vsv
 # for (i in 1:nrow(result)) {
@@ -83,14 +83,12 @@ library(gridExtra)
 
 ##############################################################################################################################
 ##############################################################################################################################
-# first inport the files
-# browseVignettes("notame")
-
+# First import the files
 path <- file.path(".", "data")
 
 # Read data (note: assumption is that the data contains signals from more than one mode)
 data <- read_from_excel(
-  file = paste0(path, "All_identified_saliva_for_proteomics.xlsx"),
+  file = file.path(path, "All_identified_saliva_for_proteomics.xlsx"),
   sheet = 1,
   split_by = c("Ion_mode")
 )
@@ -102,12 +100,11 @@ modes <- construct_metabosets(
   feature_data = data$feature_data
 )
 merged <- merge_metabosets(modes)
-# Chacge the name accordingly
+# Change the name accordingly
 pData(merged)$Sample_ID <- pData(merged)$Check
 sampleNames(merged) <- pData(merged)$Check
 
-
-# food data from elsewhere
+# Food data from elsewhere
 extra_data_food <- openxlsx::read.xlsx(paste0(
   path,
   "SAME_food_groups_metadata_curated_AK_VK.xlsx"
@@ -150,7 +147,6 @@ res_diet_bac <- expand.grid(
   "Diet" = colnames(diet),
   "Bacu" = colnames(bacteria)
 )
-
 
 # First calculate the correlations
 i <- 2
@@ -199,9 +195,7 @@ colnames(res_met_diet) <- c(
   "Pval_diet_metab",
   "Qval_diet_metab"
 )
-#
-#
-#
+
 cl <- makeCluster(13)
 registerDoParallel(cl)
 # correlation between metabolites and bacteria
@@ -236,7 +230,8 @@ res_met_bac <- foreach::foreach(
     )
   }
 stopCluster(cl)
-# adjust p values
+
+# Adjust p values
 flags <- rep(NA_character_, nrow(res_met_bac))
 res_met_bac <- adjust_p_values(res_met_bac, flags)
 colnames(res_met_bac) <- c(
@@ -301,10 +296,10 @@ data_merge1 <- merge(data_merge1, res_diet_bac, by = c("Bacu", "Diet"))
 data_merge1 <- merge(data_merge1, res_met_bac, by = c("Metab", "Bacu"))
 data_merge1 <- merge(data_merge1, res_met_diet, by = c("Metab", "Diet"))
 
-# saveRDS(data_merge1, file = "SAME_project/Data/correlation_for_mediation.rds")
-result <- readRDS(file = "SAME_project/Data/correlation_for_mediation.rds")
-# Take the ones with good correlations
+# saveRDS(data_merge1, file = "file.path(path, "correlation_for_mediation.rds")
+result <- readRDS(file = file.path(path, "correlation_for_mediation.rds")
 
+# Take the ones with good correlations
 result2 <- result[which(result$Qval_bacu_diet < 0.05), ]
 result2 <- result2[which(result2$Qval_bacu_metab < 0.05), ]
 
@@ -331,7 +326,8 @@ for (i in 1:nrow(result2)) {
   ))
   result2$Pval_mediate[i] = summary$d.avg.p
   result2$Pval_direct[i] = summary$z.avg.p
-  # inverse mediate
+
+  # Inverse mediate
   colnames(data) = c("X", "M", "Y")
   model.m = lm(M ~ X, data)
   model.y = lm(Y ~ X + M, data)
@@ -360,7 +356,8 @@ result3 <- result2[
       result2$Pval_mediate > 0.05 & result2$Qval_mediate_inverse < 0.05
   ),
 ]
-saveRDS(result3, file = "SAME_project/Data/Results_mediation.rds")
+
+# saveRDS(result3, file = file.path(path, "Results_mediation.rds")
 
 # trying to illustrate the results
 # diet-microbe-meta
@@ -385,11 +382,7 @@ p = ggplot(
   geom_text(stat = "stratum", cex = 2, aes(label = after_stat(stratum)))
 p
 
-# pdf("../figure/fig_mediation_10linkages_sankey.pdf",useDingbats = F)
-# grid.arrange(p,ncol=2,nrow = 11)
-# dev.off()
-
-# diet-meta-microbe
+# Diet-meta-microbe
 net = result3[
   which(result3$Qval_mediate > 0.05 & result3$Qval_mediate_inverse < 0.05),
 ]
@@ -411,6 +404,3 @@ p2 = ggplot(
   geom_text(stat = "stratum", cex = 2, aes(label = after_stat(stratum)))
 p2
 
-# pdf("../figure/fig_mediation_185linkages_sankey.pdf",useDingbats = F)
-# grid.arrange(p,ncol=2,nrow = 1)
-# dev.off()

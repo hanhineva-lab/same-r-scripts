@@ -61,7 +61,7 @@ p_limit <- 0.05
 #             - subgroup 1: data frame
 #             - subgroup 2: data frame
 spss_list <- read_spss_correlations_xlsx(
-  paste0(project_path, correlation_file),
+  file.path(path, correlation_file),
   sheets = sheets,
   grouped = grouped
 )
@@ -132,7 +132,7 @@ print(p)
 
 # Save to file if filename is provided
 if (!is.null(output_file)) {
-  pdf(paste0(project_path, output_file), width = 130, height = 70)
+  pdf(file.path(path, output_file), width = 130, height = 70)
   print(p)
   dev.off()
 }

@@ -78,8 +78,10 @@ transform_data <- function(df) {
 
   # Transform data into long format
   df <- df %>%
-    gather("Metabolite", "Value", -Relation, -Statistic) %>% # Gather all metabolites and the metric values into one column
-    spread(Statistic, Value) # Spread statistic column into two columns: 'Correlation' and 'P'
+    # Gather all metabolites and the metric values into one column
+    gather("Metabolite", "Value", -Relation, -Statistic) %>%
+    # Spread statistic column into two columns: 'Correlation' and 'P'
+    spread(Statistic, Value)
   df
 }
 

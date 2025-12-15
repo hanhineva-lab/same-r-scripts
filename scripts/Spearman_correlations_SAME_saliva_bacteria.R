@@ -3,7 +3,7 @@ library(notame)
 library(doParallel)
 
 path <- file.path(".", "data")
-init_log(log_file = paste0(path, "log.txt"))
+init_log(log_file = file.path(path, "log.txt"))
 #> Logging started: ~/test_project/log.txt.
 # Check logging state
 log_state()
@@ -11,7 +11,7 @@ log_state()
 
 # Read data (note: assumption is that the data contains signals from more than one mode)
 data <- read_from_excel(
-  file = paste0(path, "All_identified_for_16s.xlsx"),
+  file = file.path(path, "All_identified_for_16s.xlsx"),
   sheet = 2,
   split_by = c("Ion_mode")
 )
@@ -3758,7 +3758,7 @@ with_results <- join_fData(
 
 write_to_excel(
   with_results,
-  file = paste0(
+  file = file.path(
     path,
     "16S_saliva_Spearman_correlations_FDR_190122_subject_ID.xlsx"
   )

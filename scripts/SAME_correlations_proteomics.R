@@ -3,7 +3,7 @@ library(notame)
 library(doParallel)
 
 path <- file.path(".", "data")
-init_log(log_file = paste0(path, "log.txt"))
+init_log(log_file = file.path(path, "log.txt"))
 #> Logging started: ~/test_project/log.txt.
 # Check logging state
 log_state()
@@ -11,7 +11,7 @@ log_state()
 
 # Read data (note: assumption is that the data contains signals from more than one mode)
 data <- read_from_excel(
-  file = paste0(path, "All_identified_saliva_for_proteomics.xlsx"),
+  file = file.path(path, "All_identified_saliva_for_proteomics.xlsx"),
   sheet = 1,
   split_by = c("Ion_mode")
 )
@@ -33,7 +33,7 @@ merged <- merge_metabosets(modes)
 
 # Join proteomics data from another file
 
-extra_data <- openxlsx::read.xlsx(paste0(path, "Extra_data.xlsx"))
+extra_data <- openxlsx::read.xlsx(file.path(path, "Extra_data.xlsx"))
 colnames(extra_data)
 extra_data <- extra_data[, c(6:1098)]
 # This command looks for identical columns and uses them to combine the data
@@ -69,5 +69,5 @@ with_results <- join_fData(merged, corr_results)
 
 write_to_excel(
   with_results,
-  file = paste0(path, "Proteomics_correlations.xlsx")
+  file = file.path(path, "Proteomics_correlations.xlsx")
 )
