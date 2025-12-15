@@ -403,7 +403,7 @@
       "License": "GPL (>= 2)",
       "Author": "Eduardo L. T. Conceicao [aut, cre], Martin Maechler [ctb] (<https://orcid.org/0000-0002-8685-9910>)",
       "Maintainer": "Eduardo L. T. Conceicao <mail@eduardoconceicao.org>",
-      "Repository": "BioCcontainers",
+      "Repository": "CRAN",
       "Repository/R-Forge/Project": "robustbase",
       "Repository/R-Forge/Revision": "981",
       "Repository/R-Forge/DateTimeStamp": "2023-09-28 18:31:04",
@@ -2333,7 +2333,7 @@
       "License": "GPL (>= 2)",
       "URL": "https://github.com/mmaechler/diptest",
       "NeedsCompilation": "yes",
-      "Repository": "BioCcontainers",
+      "Repository": "CRAN",
       "Encoding": "UTF-8"
     },
     "doParallel": {
@@ -2632,7 +2632,7 @@
       "NeedsCompilation": "no",
       "Author": "Bettina Gruen [aut, cre] (<https://orcid.org/0000-0001-7265-4773>), Friedrich Leisch [aut] (<https://orcid.org/0000-0001-7278-1983>), Deepayan Sarkar [ctb] (<https://orcid.org/0000-0003-4107-1553>), Frederic Mortier [ctb], Nicolas Picard [ctb] (<https://orcid.org/0000-0001-5548-9171>)",
       "Maintainer": "Bettina Gruen <Bettina.Gruen@R-project.org>",
-      "Repository": "BioCcontainers",
+      "Repository": "CRAN",
       "Encoding": "UTF-8"
     },
     "fontawesome": {
@@ -2765,7 +2765,7 @@
       "License": "GPL",
       "URL": "https://www.unibo.it/sitoweb/christian.hennig/en/",
       "NeedsCompilation": "no",
-      "Repository": "BioCcontainers",
+      "Repository": "CRAN",
       "Encoding": "UTF-8"
     },
     "fs": {
@@ -3671,7 +3671,7 @@
       "NeedsCompilation": "yes",
       "Author": "Alexandros Karatzoglou [aut, cre], Alex Smola [aut], Kurt Hornik [aut] (<https://orcid.org/0000-0003-4198-9911>), National ICT Australia (NICTA) [cph], Michael A. Maniscalco [ctb, cph], Choon Hui Teo [ctb]",
       "Maintainer": "Alexandros Karatzoglou <alexandros.karatzoglou@gmail.com>",
-      "Repository": "BioCcontainers",
+      "Repository": "CRAN",
       "Encoding": "UTF-8"
     },
     "knitr": {
@@ -4311,7 +4311,7 @@
       "LazyLoad": "yes",
       "License": "GPL-2",
       "NeedsCompilation": "no",
-      "Repository": "BioCcontainers",
+      "Repository": "CRAN",
       "Encoding": "UTF-8"
     },
     "multtest": {
@@ -4974,7 +4974,7 @@
       "License": "GPL",
       "URL": "https://www.unibo.it/sitoweb/christian.hennig/en/",
       "NeedsCompilation": "no",
-      "Repository": "BioCcontainers",
+      "Repository": "CRAN",
       "Encoding": "UTF-8"
     },
     "praise": {
@@ -5593,7 +5593,7 @@
       "License": "GPL (>= 2)",
       "Author": "Martin Maechler [aut, cre] (<https://orcid.org/0000-0002-8685-9910>), Peter Rousseeuw [ctb] (Qn and Sn), Christophe Croux [ctb] (Qn and Sn), Valentin Todorov [aut] (most robust Cov), Andreas Ruckstuhl [aut] (nlrob, anova, glmrob), Matias Salibian-Barrera [aut] (lmrob orig.), Tobias Verbeke [ctb, fnd] (mc, adjbox), Manuel Koller [aut] (mc, lmrob, psi-func.), Eduardo L. T. Conceicao [aut] (MM-, tau-, CM-, and MTL- nlrob), Maria Anna di Palma [ctb] (initial version of Comedian)",
       "Maintainer": "Martin Maechler <maechler@stat.math.ethz.ch>",
-      "Repository": "BioCcontainers",
+      "Repository": "CRAN",
       "Encoding": "UTF-8"
     },
     "roxygen2": {

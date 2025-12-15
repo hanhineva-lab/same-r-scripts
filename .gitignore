@@ -12,3 +12,4 @@
 # Data and renv
 data/
 renv/
+.Rproj.user
