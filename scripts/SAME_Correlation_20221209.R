@@ -84,7 +84,7 @@ stopCluster(cl)
 # colnames(corr_results) <- c("Feature_ID", paste0("Saliva_vs_food_", colnames(corr_results)[2:4]))
 
 # If only one col needed
-wide_corr_fdr = corr_results[, c(1, 2, 5)] %>%
+wide_corr_fdr <- corr_results[, c(1, 2, 5)] %>%
   spread(Y, Correlation_P_FDR)
 
 # If all needed

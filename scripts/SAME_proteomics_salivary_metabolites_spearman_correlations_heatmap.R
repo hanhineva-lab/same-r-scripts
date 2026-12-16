@@ -42,7 +42,7 @@ high <- "#FF6400" #orange "#FF6400"
 na_color <- "grey90" #color for missing values
 
 # Color of the grid between heatmap tiles. Set to NA to omit the grid
-grid_color = NA
+grid_color <- NA
 
 # Maximum p-value that will be plotted
 # Set to 1 to get all points

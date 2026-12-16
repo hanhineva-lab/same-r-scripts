@@ -158,8 +158,8 @@ cor_results <- foreach::foreach(
   .combine = rbind
 ) %dopar%
   {
-    x_tmp = as.character(res_met_diet$Diet[i])
-    y_tmp = as.character(res_met_diet$Metab[i])
+    x_tmp <- as.character(res_met_diet$Diet[i])
+    y_tmp <- as.character(res_met_diet$Metab[i])
     cor_tmp <- NULL
     tryCatch(
       {
@@ -204,8 +204,8 @@ res_met_bac <- foreach::foreach(
   .combine = rbind
 ) %dopar%
   {
-    x_tmp = as.character(res_met_bac$Bacu[i])
-    y_tmp = as.character(res_met_bac$Metab[i])
+    x_tmp <- as.character(res_met_bac$Bacu[i])
+    y_tmp <- as.character(res_met_bac$Metab[i])
     cor_tmp <- NULL
     tryCatch(
       {
@@ -235,7 +235,7 @@ stopCluster(cl)
 flags <- rep(NA_character_, nrow(res_met_bac))
 res_met_bac <- adjust_p_values(res_met_bac, flags)
 colnames(res_met_bac) <- c(
-  "Bacu",
+  'Bacu',
   "Metab",
   "Cor_bacu_metab",
   "Pval_bacu_metab",
@@ -251,8 +251,8 @@ res_diet_bac <- foreach::foreach(
   .combine = rbind
 ) %dopar%
   {
-    x_tmp = as.character(res_diet_bac$Bacu[i])
-    y_tmp = as.character(res_diet_bac$Diet[i])
+    x_tmp <- as.character(res_diet_bac$Bacu[i])
+    y_tmp <- as.character(res_diet_bac$Diet[i])
     cor_tmp <- NULL
     tryCatch(
       {
@@ -297,7 +297,7 @@ data_merge1 <- merge(data_merge1, res_met_bac, by = c("Metab", "Bacu"))
 data_merge1 <- merge(data_merge1, res_met_diet, by = c("Metab", "Diet"))
 
 # saveRDS(data_merge1, file = "file.path(path, "correlation_for_mediation.rds")
-result <- readRDS(file = file.path(path, "correlation_for_mediation.rds")
+result <- readRDS(file = file.path(path, "correlation_for_mediation.rds"))
 
 # Take the ones with good correlations
 result2 <- result[which(result$Qval_bacu_diet < 0.05), ]
@@ -313,10 +313,10 @@ for (i in 1:nrow(result2)) {
     bacteria[, as.character(result2$Bacu[i])]
   )) # microbiome data
 
-  colnames(data) = c("X", "Y", "M")
-  model.m = lm(M ~ X, data)
-  model.y = lm(Y ~ X + M, data)
-  summary = summary(mediate(
+  colnames(data) <- c("X", "Y", "M")
+  model.m <- lm(M ~ X, data)
+  model.y <- lm(Y ~ X + M, data)
+  summary <- summary(mediate(
     model.m,
     model.y,
     treat = "X",
@@ -324,14 +324,14 @@ for (i in 1:nrow(result2)) {
     boot = T,
     sims = 1000
   ))
-  result2$Pval_mediate[i] = summary$d.avg.p
-  result2$Pval_direct[i] = summary$z.avg.p
+  result2$Pval_mediate[i] <- summary$d.avg.p
+  result2$Pval_direct[i] <- summary$z.avg.p
 
   # Inverse mediate
-  colnames(data) = c("X", "M", "Y")
-  model.m = lm(M ~ X, data)
-  model.y = lm(Y ~ X + M, data)
-  summary = summary(mediate(
+  colnames(data) <- c("X", "M", "Y")
+  model.m <- lm(M ~ X, data)
+  model.y <- lm(Y ~ X + M, data)
+  summary <- summary(mediate(
     model.m,
     model.y,
     treat = "X",
@@ -339,12 +339,12 @@ for (i in 1:nrow(result2)) {
     boot = T,
     sims = 1000
   ))
-  result2$Pval_mediate_inverse[i] = summary$d.avg.p
-  result2$Pval_direct_inverse[i] = summary$z.avg.p
+  result2$Pval_mediate_inverse[i] <- summary$d.avg.p
+  result2$Pval_direct_inverse[i] <- summary$z.avg.p
 }
 
-result2$Qval_mediate = p.adjust(result2$Pval_mediate, method = "BH")
-result2$Qval_mediate_inverse = p.adjust(
+result2$Qval_mediate <- p.adjust(result2$Pval_mediate, method = "BH")
+result2$Qval_mediate_inverse <- p.adjust(
   result2$Pval_mediate_inverse,
   method = "BH"
 )
@@ -364,8 +364,8 @@ result3 <- result2[
 net <- result3[
   which(result3$Qval_mediate < 0.05 & result3$Pval_mediate_inverse > 0.05),
 ]
-net$fre = 1
-p = ggplot(
+net$fre <- 1
+p <- ggplot(
   net,
   aes(axis1 = net$Diet, axis2 = net$Bacu, axis3 = net$Metab, y = net$fre)
 ) +
@@ -383,11 +383,11 @@ p = ggplot(
 p
 
 # Diet-meta-microbe
-net = result3[
+net <- result3[
   which(result3$Qval_mediate > 0.05 & result3$Qval_mediate_inverse < 0.05),
 ]
-net$fre = 1
-p2 = ggplot(
+net$fre <- 1
+p2 <- ggplot(
   net,
   aes(axis1 = net$Diet, axis2 = net$Metab, axis3 = net$Bacu, y = net$fre)
 ) +
@@ -403,4 +403,3 @@ p2 = ggplot(
   ) +
   geom_text(stat = "stratum", cex = 2, aes(label = after_stat(stratum)))
 p2
-

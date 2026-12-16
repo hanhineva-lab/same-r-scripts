@@ -72,7 +72,7 @@ df.u$month <- data$pheno_data[["month"]]
 
 df.v$varname <- rownames(v)
 df.v$angle <- with(df.v, (180 / pi) * atan(yvar / xvar))
-df.v$hjust = with(df.v, (1 - 1.5 * sign(xvar)) / 2)
+df.v$hjust <- with(df.v, (1 - 1.5 * sign(xvar)) / 2)
 
 df.u <- df.u_original
 df.u$analysis <- str_sub(data[["pheno_data"]][["Sample"]], start = 5, end = 5)
